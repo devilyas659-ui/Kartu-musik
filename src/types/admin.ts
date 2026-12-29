@@ -6,10 +6,15 @@ export interface AdminSettings {
   releaseDateIso: string; // e.g. '2027-01-01T00:00'
   eyebrowText: string;
   standbyMessage: string;
+  publicAppUrl: string;
+  githubUrl: string;
   adminEmailHash: string; // SHA-256 hex digest of normalized admin email (kept private)
 }
 
 export const ADMIN_STORAGE_KEY = 'kumo-tape-admin-v2';
+
+export const DEFAULT_PUBLIC_APP_URL =
+  'https://ais-pre-yami7kry4yw7bf5szlqh34-82598338316.asia-northeast1.run.app';
 
 // SHA-256 digest only — never store or render the raw email address in client code/UI
 export const DEFAULT_ADMIN_EMAIL_HASH =
@@ -24,8 +29,24 @@ export const DEFAULT_ADMIN_SETTINGS: AdminSettings = {
   eyebrowText: 'Jadwal Rilis',
   standbyMessage:
     'Aplikasi sementara di-off dulu (standby) agar semua fitur kartu, audio slowed & reverb, dan cuaca real-time berjalan lancar saat peluncuran.',
+  publicAppUrl: DEFAULT_PUBLIC_APP_URL,
+  githubUrl: '',
   adminEmailHash: DEFAULT_ADMIN_EMAIL_HASH,
 };
+
+export function sanitizeSafeHttpUrl(raw: string): string {
+  const trimmed = raw.trim();
+  if (!trimmed) return '';
+  try {
+    const parsed = new URL(trimmed);
+    if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+      return parsed.toString();
+    }
+    return '';
+  } catch {
+    return '';
+  }
+}
 
 // Pure-JS SHA-256 fallback for iframe/non-secure contexts where crypto.subtle may be unavailable
 function sha256Fallback(input: string): string {
@@ -132,6 +153,12 @@ export function loadAdminSettings(): AdminSettings {
     return {
       ...DEFAULT_ADMIN_SETTINGS,
       ...parsed,
+      publicAppUrl:
+        typeof parsed.publicAppUrl === 'string' && parsed.publicAppUrl.trim()
+          ? parsed.publicAppUrl.trim()
+          : DEFAULT_PUBLIC_APP_URL,
+      githubUrl:
+        typeof parsed.githubUrl === 'string' ? parsed.githubUrl.trim() : '',
       adminEmailHash:
         typeof parsed.adminEmailHash === 'string' &&
         /^[0-9a-f]{64}$/i.test(parsed.adminEmailHash.trim())

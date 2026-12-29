@@ -37,8 +37,9 @@ export function buildShareUrl(params: {
   audio: AudioSettings;
   trackId: string;
   mode: ShareMode;
+  baseUrl?: string;
 }): string {
-  const { config, audio, trackId, mode } = params;
+  const { config, audio, trackId, mode, baseUrl } = params;
   // Strip local data URLs so share link stays compact and valid
   const shareableCard: Partial<CardConfig> = {
     songTitle: config.songTitle,
@@ -79,7 +80,22 @@ export function buildShareUrl(params: {
   };
 
   const encoded = toBase64Url(JSON.stringify(payload));
-  const url = new URL(window.location.href);
+  let url: URL;
+  try {
+    const candidate = baseUrl?.trim();
+    if (candidate) {
+      const parsed = new URL(candidate);
+      if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+        url = parsed;
+      } else {
+        url = new URL(window.location.href);
+      }
+    } else {
+      url = new URL(window.location.href);
+    }
+  } catch {
+    url = new URL(window.location.href);
+  }
   url.search = '';
   url.hash = '';
   url.searchParams.set('card', encoded);

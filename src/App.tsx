@@ -1144,6 +1144,8 @@ export function App() {
           hasLocalCustomMedia={Boolean(
             config.customCharacterUrl || config.customCloudUrl || customAudioName
           )}
+          publicAppUrl={adminSettings.publicAppUrl}
+          githubUrl={adminSettings.githubUrl}
           onPreviewPlayerView={() => setIsSharePlayerView(true)}
           onNotify={showToast}
         />
@@ -1450,6 +1452,8 @@ export function App() {
         hasLocalCustomMedia={Boolean(
           config.customCharacterUrl || config.customCloudUrl || customAudioName
         )}
+        publicAppUrl={adminSettings.publicAppUrl}
+        githubUrl={adminSettings.githubUrl}
         onPreviewPlayerView={() => setIsSharePlayerView(true)}
         onNotify={showToast}
       />

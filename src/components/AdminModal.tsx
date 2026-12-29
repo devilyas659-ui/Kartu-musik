@@ -3,6 +3,7 @@ import {
   ArrowRight,
   Eye,
   EyeOff,
+  Link2,
   Lock,
   Mail,
   Power,
@@ -422,6 +423,66 @@ export function AdminModal({
                   }
                   className="w-full rounded-lg border border-white/[0.1] bg-[#09090B] px-3 py-2 text-xs leading-relaxed text-white focus:border-white/35 focus:outline-none"
                 />
+              </div>
+            </section>
+
+            <hr className="border-white/[0.07]" />
+
+            {/* Editable App & GitHub Links */}
+            <section className="space-y-3.5">
+              <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-zinc-400">
+                <Link2 className="h-3.5 w-3.5" />
+                Link Aplikasi &amp; GitHub
+              </div>
+
+              <div className="space-y-1.5">
+                <label
+                  htmlFor="admin-public-url"
+                  className="block text-xs text-zinc-300"
+                >
+                  Link Utama Aplikasi (untuk Bagikan)
+                </label>
+                <input
+                  id="admin-public-url"
+                  type="url"
+                  autoComplete="off"
+                  spellCheck={false}
+                  value={settings.publicAppUrl}
+                  onChange={(e) =>
+                    onUpdateSettings({ publicAppUrl: e.target.value })
+                  }
+                  placeholder="https://..."
+                  className="w-full rounded-lg border border-white/[0.1] bg-[#09090B] px-3 py-2 font-mono text-xs text-white placeholder:text-zinc-600 focus:border-white/35 focus:outline-none"
+                />
+                <p className="text-[11px] text-zinc-500">
+                  Semua link dari tombol Bagikan otomatis memakai URL ini agar
+                  pengguna bisa langsung membuka &amp; install aplikasi.
+                </p>
+              </div>
+
+              <div className="space-y-1.5">
+                <label
+                  htmlFor="admin-github-url"
+                  className="block text-xs text-zinc-300"
+                >
+                  Link Repository GitHub (Opsional)
+                </label>
+                <input
+                  id="admin-github-url"
+                  type="url"
+                  autoComplete="off"
+                  spellCheck={false}
+                  value={settings.githubUrl}
+                  onChange={(e) =>
+                    onUpdateSettings({ githubUrl: e.target.value })
+                  }
+                  placeholder="https://github.com/username/repo"
+                  className="w-full rounded-lg border border-white/[0.1] bg-[#09090B] px-3 py-2 font-mono text-xs text-white placeholder:text-zinc-600 focus:border-white/35 focus:outline-none"
+                />
+                <p className="text-[11px] text-zinc-500">
+                  Tempel URL repo GitHub kamu di sini agar tombol GitHub tampil
+                  di layar rilis dan dialog bagikan.
+                </p>
               </div>
             </section>
 

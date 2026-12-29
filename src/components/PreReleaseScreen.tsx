@@ -1,6 +1,10 @@
 import { useEffect, useState } from 'react';
-import { ArrowRight, Calendar, Lock } from 'lucide-react';
-import { normalizeReleaseIsoWib, type AdminSettings } from '../types/admin';
+import { ArrowRight, Calendar, ExternalLink, Lock } from 'lucide-react';
+import {
+  normalizeReleaseIsoWib,
+  sanitizeSafeHttpUrl,
+  type AdminSettings,
+} from '../types/admin';
 import { PWAInstallButton } from './PWAInstallButton';
 
 interface CountdownParts {
@@ -61,6 +65,7 @@ export function PreReleaseScreen({
   }, [targetMs]);
 
   const timeLabel = settings.releaseDateIso?.split('T')[1] || '00:00';
+  const safeGithubUrl = sanitizeSafeHttpUrl(settings.githubUrl);
 
   const units = [
     { label: 'Hari', value: String(countdown.days) },
@@ -140,6 +145,17 @@ export function PreReleaseScreen({
               variant="subtle"
               appName={settings.appName.trim() || 'Kumo Tape'}
             />
+            {safeGithubUrl && (
+              <a
+                href={safeGithubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-[#111114]/90 px-3 py-1.5 text-[11px] font-medium text-zinc-200 transition-colors hover:border-white/25 hover:text-white whitespace-nowrap shrink-0"
+              >
+                <ExternalLink className="h-3.5 w-3.5" />
+                <span>GitHub</span>
+              </a>
+            )}
           </div>
           <span className="font-mono text-[10px] text-zinc-500">
             {timeLabel} WIB · Mode standby ringan aktif

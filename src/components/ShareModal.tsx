@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Check, Copy, ExternalLink, Link2, Share2, X } from 'lucide-react';
+import { sanitizeSafeHttpUrl } from '../types/admin';
 import type { AudioSettings, CardConfig } from '../types/card';
 import {
   buildShareUrl,
@@ -14,6 +15,8 @@ interface ShareModalProps {
   audioSettings: AudioSettings;
   trackId: string;
   hasLocalCustomMedia: boolean;
+  publicAppUrl?: string;
+  githubUrl?: string;
   onPreviewPlayerView: () => void;
   onNotify: (msg: string) => void;
 }
@@ -25,12 +28,19 @@ export function ShareModal({
   audioSettings,
   trackId,
   hasLocalCustomMedia,
+  publicAppUrl,
+  githubUrl,
   onPreviewPlayerView,
   onNotify,
 }: ShareModalProps) {
   const [mode, setMode] = useState<ShareMode>('player');
   const [copied, setCopied] = useState(false);
   const inputRef = useRef<HTMLInputElement | null>(null);
+
+  const safeGithubUrl = useMemo(
+    () => sanitizeSafeHttpUrl(githubUrl ?? ''),
+    [githubUrl]
+  );
 
   const shareUrl = useMemo(() => {
     if (!isOpen) return '';
@@ -39,8 +49,9 @@ export function ShareModal({
       audio: audioSettings,
       trackId,
       mode,
+      baseUrl: publicAppUrl,
     });
-  }, [isOpen, config, audioSettings, trackId, mode]);
+  }, [isOpen, config, audioSettings, trackId, mode, publicAppUrl]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -215,6 +226,16 @@ export function ShareModal({
               <Share2 className="h-3.5 w-3.5" />
               Lainnya
             </button>
+            {safeGithubUrl && (
+              <a
+                href={safeGithubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-zinc-300 underline-offset-4 transition-colors hover:text-white hover:underline whitespace-nowrap"
+              >
+                GitHub
+              </a>
+            )}
           </div>
 
           <button
