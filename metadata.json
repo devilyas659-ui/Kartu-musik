@@ -1,0 +1,6 @@
+{
+  "name": "Kumo Tape",
+  "description": "Minimal 9:16 slowed & reverb anime music card studio with soft cloud backdrops, live Web Audio reverb engine, and high-resolution cover export.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
