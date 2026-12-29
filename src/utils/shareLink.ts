@@ -1,3 +1,4 @@
+import { sanitizeSafeHttpUrl } from '../types/admin';
 import type { AudioSettings, CardConfig } from '../types/card';
 
 export interface SharePayload {
@@ -80,22 +81,8 @@ export function buildShareUrl(params: {
   };
 
   const encoded = toBase64Url(JSON.stringify(payload));
-  let url: URL;
-  try {
-    const candidate = baseUrl?.trim();
-    if (candidate) {
-      const parsed = new URL(candidate);
-      if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
-        url = parsed;
-      } else {
-        url = new URL(window.location.href);
-      }
-    } else {
-      url = new URL(window.location.href);
-    }
-  } catch {
-    url = new URL(window.location.href);
-  }
+  const safeBase = baseUrl ? sanitizeSafeHttpUrl(baseUrl) : '';
+  const url = new URL(safeBase || window.location.href);
   url.search = '';
   url.hash = '';
   url.searchParams.set('card', encoded);

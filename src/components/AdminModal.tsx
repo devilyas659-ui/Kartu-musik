@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import {
   ArrowRight,
+  Copy,
   Eye,
   EyeOff,
   Link2,
@@ -14,8 +15,10 @@ import {
 import {
   formatIndonesianDateLabel,
   hashAdminEmail,
+  sanitizeSafeHttpUrl,
   type AdminSettings,
 } from '../types/admin';
+import { copyTextSafely } from '../utils/shareLink';
 
 interface AdminModalProps {
   isOpen: boolean;
@@ -442,18 +445,39 @@ export function AdminModal({
                 >
                   Link Utama Aplikasi (untuk Bagikan)
                 </label>
-                <input
-                  id="admin-public-url"
-                  type="url"
-                  autoComplete="off"
-                  spellCheck={false}
-                  value={settings.publicAppUrl}
-                  onChange={(e) =>
-                    onUpdateSettings({ publicAppUrl: e.target.value })
-                  }
-                  placeholder="https://..."
-                  className="w-full rounded-lg border border-white/[0.1] bg-[#09090B] px-3 py-2 font-mono text-xs text-white placeholder:text-zinc-600 focus:border-white/35 focus:outline-none"
-                />
+                <div className="flex gap-2">
+                  <input
+                    id="admin-public-url"
+                    type="url"
+                    autoComplete="off"
+                    spellCheck={false}
+                    value={settings.publicAppUrl}
+                    onChange={(e) =>
+                      onUpdateSettings({ publicAppUrl: e.target.value })
+                    }
+                    placeholder="https://..."
+                    className="min-w-0 flex-1 rounded-lg border border-white/[0.1] bg-[#09090B] px-3 py-2 font-mono text-xs text-white placeholder:text-zinc-600 focus:border-white/35 focus:outline-none"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const normalized = sanitizeSafeHttpUrl(settings.publicAppUrl);
+                      if (!normalized) {
+                        onNotify('Format link aplikasi belum valid');
+                        return;
+                      }
+                      void copyTextSafely(normalized).then((ok) => {
+                        onNotify(
+                          ok ? 'Link aplikasi disalin' : 'Salin link secara manual'
+                        );
+                      });
+                    }}
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.14] px-3 py-2 text-xs font-medium text-white hover:bg-white/[0.08] whitespace-nowrap shrink-0"
+                  >
+                    <Copy className="h-3.5 w-3.5" />
+                    <span>Salin</span>
+                  </button>
+                </div>
                 <p className="text-[11px] text-zinc-500">
                   Semua link dari tombol Bagikan otomatis memakai URL ini agar
                   pengguna bisa langsung membuka &amp; install aplikasi.
@@ -479,10 +503,17 @@ export function AdminModal({
                   placeholder="https://github.com/username/repo"
                   className="w-full rounded-lg border border-white/[0.1] bg-[#09090B] px-3 py-2 font-mono text-xs text-white placeholder:text-zinc-600 focus:border-white/35 focus:outline-none"
                 />
-                <p className="text-[11px] text-zinc-500">
-                  Tempel URL repo GitHub kamu di sini agar tombol GitHub tampil
-                  di layar rilis dan dialog bagikan.
-                </p>
+                {settings.githubUrl.trim() &&
+                !sanitizeSafeHttpUrl(settings.githubUrl) ? (
+                  <p className="text-[11px] text-amber-300">
+                    Format URL GitHub belum valid (contoh: https://github.com/user/repo).
+                  </p>
+                ) : (
+                  <p className="text-[11px] text-zinc-500">
+                    Tempel URL repo GitHub kamu di sini agar tombol GitHub tampil
+                    di layar rilis dan dialog bagikan.
+                  </p>
+                )}
               </div>
             </section>
 

@@ -16,6 +16,8 @@ export const ADMIN_STORAGE_KEY = 'kumo-tape-admin-v2';
 export const DEFAULT_PUBLIC_APP_URL =
   'https://ais-pre-yami7kry4yw7bf5szlqh34-82598338316.asia-northeast1.run.app';
 
+export const DEFAULT_GITHUB_URL = 'https://github.com/devilyas659-ui/Kartu-musik';
+
 // SHA-256 digest only — never store or render the raw email address in client code/UI
 export const DEFAULT_ADMIN_EMAIL_HASH =
   'e096275b0395f1f5bdf0a69f94e150db60d4724078a7277b5fa5911abf90a95b';
@@ -30,16 +32,21 @@ export const DEFAULT_ADMIN_SETTINGS: AdminSettings = {
   standbyMessage:
     'Aplikasi sementara di-off dulu (standby) agar semua fitur kartu, audio slowed & reverb, dan cuaca real-time berjalan lancar saat peluncuran.',
   publicAppUrl: DEFAULT_PUBLIC_APP_URL,
-  githubUrl: '',
+  githubUrl: DEFAULT_GITHUB_URL,
   adminEmailHash: DEFAULT_ADMIN_EMAIL_HASH,
 };
 
 export function sanitizeSafeHttpUrl(raw: string): string {
   const trimmed = raw.trim();
   if (!trimmed) return '';
+  const hasScheme = /^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(trimmed);
+  const candidate = hasScheme ? trimmed : `https://${trimmed}`;
   try {
-    const parsed = new URL(trimmed);
-    if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+    const parsed = new URL(candidate);
+    if (
+      (parsed.protocol === 'https:' || parsed.protocol === 'http:') &&
+      parsed.hostname.includes('.')
+    ) {
       return parsed.toString();
     }
     return '';
@@ -158,7 +165,9 @@ export function loadAdminSettings(): AdminSettings {
           ? parsed.publicAppUrl.trim()
           : DEFAULT_PUBLIC_APP_URL,
       githubUrl:
-        typeof parsed.githubUrl === 'string' ? parsed.githubUrl.trim() : '',
+        typeof parsed.githubUrl === 'string' && parsed.githubUrl.trim()
+          ? parsed.githubUrl.trim()
+          : DEFAULT_GITHUB_URL,
       adminEmailHash:
         typeof parsed.adminEmailHash === 'string' &&
         /^[0-9a-f]{64}$/i.test(parsed.adminEmailHash.trim())
