@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
-import { ArrowRight, Calendar, ExternalLink, Lock } from 'lucide-react';
+import { ArrowRight, Calendar, Check, Copy, ExternalLink, Lock } from 'lucide-react';
 import {
   normalizeReleaseIsoWib,
   sanitizeSafeHttpUrl,
   type AdminSettings,
 } from '../types/admin';
+import { copyTextSafely } from '../utils/shareLink';
 import { PWAInstallButton } from './PWAInstallButton';
 
 interface CountdownParts {
@@ -66,6 +67,18 @@ export function PreReleaseScreen({
 
   const timeLabel = settings.releaseDateIso?.split('T')[1] || '00:00';
   const safeGithubUrl = sanitizeSafeHttpUrl(settings.githubUrl);
+  const safePublicAppUrl = sanitizeSafeHttpUrl(settings.publicAppUrl);
+  const [copiedAppUrl, setCopiedAppUrl] = useState(false);
+
+  const handleCopyAppUrl = () => {
+    if (!safePublicAppUrl) return;
+    void copyTextSafely(safePublicAppUrl).then((ok) => {
+      if (ok) {
+        setCopiedAppUrl(true);
+        window.setTimeout(() => setCopiedAppUrl(false), 2000);
+      }
+    });
+  };
 
   const units = [
     { label: 'Hari', value: String(countdown.days) },
@@ -160,6 +173,30 @@ export function PreReleaseScreen({
           <span className="font-mono text-[10px] text-zinc-500">
             {timeLabel} WIB · Mode standby ringan aktif
           </span>
+          {safePublicAppUrl && (
+            <div className="mt-1 inline-flex max-w-full items-center gap-2 rounded-lg border border-white/[0.08] bg-[#111114]/80 px-3 py-1.5 font-mono text-[10px] text-zinc-400">
+              <a
+                href={safePublicAppUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="truncate transition-colors hover:text-white"
+              >
+                {safePublicAppUrl}
+              </a>
+              <button
+                type="button"
+                onClick={handleCopyAppUrl}
+                aria-label="Salin link aplikasi"
+                className="shrink-0 text-zinc-400 transition-colors hover:text-white"
+              >
+                {copiedAppUrl ? (
+                  <Check className="h-3 w-3 text-emerald-400" />
+                ) : (
+                  <Copy className="h-3 w-3" />
+                )}
+              </button>
+            </div>
+          )}
         </div>
       </div>
 

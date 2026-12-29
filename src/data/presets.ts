@@ -1,3 +1,9 @@
+import animeCloudDream from '../assets/images/anime_face_cloud_dream_1798419005047.jpg';
+import animeGoldenDusk from '../assets/images/anime_face_golden_dusk_1798419005000.jpg';
+import animeMidnightRain from '../assets/images/anime_face_midnight_rain_1798419004063.jpg';
+import cloudsSilverOvercast from '../assets/images/clouds_silver_overcast_1798419007392.jpg';
+import cloudsSoftDawn from '../assets/images/clouds_soft_dawn_1798419005364.jpg';
+import cloudsTwilightHaze from '../assets/images/clouds_twilight_haze_1798419007536.jpg';
 import type {
   AudioMoodPreset,
   AudioSettings,
@@ -53,21 +59,21 @@ export const CHARACTER_PRESETS: CharacterPreset[] = [
     id: 'cloud-dream',
     name: 'Sora — Afternoon Gaze',
     mood: 'Calm blue daylight',
-    src: '/src/assets/images/anime_face_cloud_dream_1798419005047.jpg',
+    src: animeCloudDream,
     focalPosition: 'center 22%',
   },
   {
     id: 'midnight-rain',
     name: 'Yuki — Late Headphones',
     mood: 'Quiet lavender dusk',
-    src: '/src/assets/images/anime_face_midnight_rain_1798419004063.jpg',
+    src: animeMidnightRain,
     focalPosition: 'center 20%',
   },
   {
     id: 'golden-dusk',
     name: 'Haru — Evening Horizon',
     mood: 'Warm sunset glow',
-    src: '/src/assets/images/anime_face_golden_dusk_1798419005000.jpg',
+    src: animeGoldenDusk,
     focalPosition: 'center 25%',
   },
 ];
@@ -77,7 +83,7 @@ export const CLOUD_PRESETS: CloudPreset[] = [
     id: 'soft-dawn',
     name: 'Soft Dawn Clouds',
     tone: 'Powder blue & warm ivory',
-    src: '/src/assets/images/clouds_soft_dawn_1798419005364.jpg',
+    src: cloudsSoftDawn,
     gradientFallback:
       'linear-gradient(180deg, #B9D4E8 0%, #DCE6EE 42%, #F1E8DF 78%, #C8D3DC 100%)',
     scrimTint: 'rgba(12, 16, 24, 0.14)',
@@ -86,7 +92,7 @@ export const CLOUD_PRESETS: CloudPreset[] = [
     id: 'twilight-haze',
     name: 'Twilight Haze',
     tone: 'Periwinkle & pale mist',
-    src: '/src/assets/images/clouds_twilight_haze_1798419007536.jpg',
+    src: cloudsTwilightHaze,
     gradientFallback:
       'linear-gradient(180deg, #4B5B82 0%, #8A8FB5 48%, #C5BED6 78%, #EADAD2 100%)',
     scrimTint: 'rgba(10, 12, 22, 0.18)',
@@ -95,7 +101,7 @@ export const CLOUD_PRESETS: CloudPreset[] = [
     id: 'silver-overcast',
     name: 'Silver Overcast',
     tone: 'Pearlescent cool mist',
-    src: '/src/assets/images/clouds_silver_overcast_1798419007392.jpg',
+    src: cloudsSilverOvercast,
     gradientFallback:
       'linear-gradient(180deg, #9FB2C0 0%, #CFD9E0 46%, #E8ECEE 76%, #AEB9C2 100%)',
     scrimTint: 'rgba(10, 14, 18, 0.14)',

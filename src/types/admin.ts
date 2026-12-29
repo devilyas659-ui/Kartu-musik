@@ -14,7 +14,7 @@ export interface AdminSettings {
 export const ADMIN_STORAGE_KEY = 'kumo-tape-admin-v2';
 
 export const DEFAULT_PUBLIC_APP_URL =
-  'https://ais-pre-yami7kry4yw7bf5szlqh34-82598338316.asia-northeast1.run.app';
+  'https://devilyas659-ui.github.io/Kartu-musik/';
 
 export const DEFAULT_GITHUB_URL = 'https://github.com/devilyas659-ui/Kartu-musik';
 
@@ -161,7 +161,11 @@ export function loadAdminSettings(): AdminSettings {
       ...DEFAULT_ADMIN_SETTINGS,
       ...parsed,
       publicAppUrl:
-        typeof parsed.publicAppUrl === 'string' && parsed.publicAppUrl.trim()
+        typeof parsed.publicAppUrl === 'string' &&
+        parsed.publicAppUrl.trim() &&
+        !parsed.publicAppUrl.includes(
+          'ais-pre-yami7kry4yw7bf5szlqh34-82598338316.asia-northeast1.run.app'
+        )
           ? parsed.publicAppUrl.trim()
           : DEFAULT_PUBLIC_APP_URL,
       githubUrl:
